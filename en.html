@@ -1,0 +1,101 @@
+<!doctype html>
+<!--
+  ============================================================================
+  en.html — هيكل النسخة الإنجليزي | English skeleton          (Siven Nutrition)
+  ----------------------------------------------------------------------------
+  AR: ده هيكل النسخة الإنجليزي. المحتوى من data.en.js (نفس شكل data.js).
+  EN: Skeleton for the English site. Content comes from data.en.js (same
+      shape as data.js). Same engine, styles and 3D files as index.html.
+  ============================================================================
+-->
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Siven Nutrition | Engineered for Peak Performance</title>
+  <meta name="description" content="Siven Nutrition — Pre-Alpha, Creatine, Citrulline and Carb-Max. Pick your flavour, build your bundle and order on WhatsApp.">
+  <meta name="theme-color" content="#050507">
+
+  <!-- Fonts: Cairo (Arabic) + Archivo (English). Change in style.css → --font / --font-en -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,900&family=Cairo:wght@400;600;700;800;900&display=swap">
+
+  <!--
+    Three.js for the 3D tub (pinned 0.160.0). The import map lets tub3d.js load
+    "three" and its add-ons from the CDN. If it can't load (offline / no WebGL)
+    the site shows the 2D tub instead — nothing breaks.
+  -->
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" } }
+  </script>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="extras.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ========================= HEADER ========================= -->
+  <header class="site-header" id="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" id="brand" href="#top"></a>
+      <nav class="site-nav" id="site-nav" aria-label="Main menu">
+        <ul class="site-nav__list" id="nav-links"></ul>
+      </nav>
+      <div class="site-header__actions">
+        <!-- Language switch (SITE_CONFIG.altLang) -->
+        <a class="btn btn--ghost btn--sm lang-link" id="lang-link" hidden></a>
+        <a class="btn btn--primary btn--sm" id="header-cta" target="_blank" rel="noopener"></a>
+        <!-- Cart button (shown when SITE_CONFIG.cart.enabled) -->
+        <button class="btn btn--ghost btn--sm cart-btn" id="cart-btn" type="button" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 11V7a4 4 0 0 0-8 0v4"/><path d="M5 9h14l1 12H4z"/></svg>
+          <span id="cart-label">Cart</span>
+          <span class="cart-btn__count" id="cart-count">0</span>
+        </button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button"
+                aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sections are rendered here in the order of SECTIONS (data.en.js) -->
+  <main id="main" tabindex="-1"></main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <!-- Quick-view popup -->
+  <dialog class="quickview" id="quickview" aria-labelledby="quickview-title"></dialog>
+
+  <!-- Cart drawer (filled by script.js → B7.5 CART) -->
+  <dialog class="cart" id="cart" aria-labelledby="cart-title">
+    <div class="cart__head">
+      <h2 id="cart-title">Your cart</h2>
+      <button class="icon-btn" id="cart-close" type="button" aria-label="Close">✕</button>
+    </div>
+    <ul class="cart__items" id="cart-items"></ul>
+    <div class="cart__foot">
+      <p class="cart__total"><span id="cart-total-label">Total</span><b id="cart-total">0</b></p>
+      <button class="btn btn--primary btn--block" id="cart-checkout" type="button">Checkout on WhatsApp</button>
+    </div>
+  </dialog>
+
+  <!-- "Added to cart" message -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div id="admin-root"></div>
+
+  <noscript>
+    <p class="noscript">This site needs JavaScript enabled.</p>
+  </noscript>
+
+  <!-- GSAP + ScrollTrigger (pinned 3.12.5): scroll snapping between products. Optional. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="tub3d.js" defer></script>
+  <script src="data.en.js" defer></script>   <!-- ✏️ the data you edit (English) -->
+  <script src="script.js" defer></script>    <!-- engine -->
+</body>
+</html>

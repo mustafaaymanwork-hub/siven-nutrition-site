@@ -1,0 +1,20 @@
+{
+  "currency": "EGP",
+  "bundle_discount": 0.15,
+  "products": [
+    {"id": "prealpha-blood",        "name_ar": "بري ألفا - بلود",            "name_en": "Pre-Alpha Blood",            "price": 1450, "net_wt": "540 g", "servings": 40, "model": "models/prealpha-blood.glb"},
+    {"id": "prealpha-binacolada",   "name_ar": "بري ألفا - بينا كولادا",     "name_en": "Pre-Alpha Bina Colada",      "price": 1450, "net_wt": "540 g", "servings": 40, "model": "models/prealpha-binacolada.glb"},
+    {"id": "creatine",              "name_ar": "كرياتين مونوهيدرات",          "name_en": "Creatine Monohydrate",       "price": 900,  "net_wt": "300 g", "servings": 60, "model": "models/creatine.glb"},
+    {"id": "citrulline-watermelon", "name_ar": "سترولين - ووتر ميلون آيس",   "name_en": "Citrulline Watermelon Ice",  "price": 600,  "net_wt": "150 g", "servings": 30, "model": "models/citrulline-watermelon.glb"},
+    {"id": "citrulline-blue",       "name_ar": "سترولين - ريد بُل بلو نيترو", "name_en": "Citrulline Red Bull Blue Nitro", "price": 600, "net_wt": "150 g", "servings": 30, "model": "models/citrulline-blue.glb"},
+    {"id": "carbmax-mango",         "name_ar": "كارب ماكس - مانجو",           "name_en": "Carb-Max Mango",             "price": 600,  "net_wt": "1.5 kg", "servings": 50, "model": "models/carbmax-mango.glb"},
+    {"id": "carbmax-apple",         "name_ar": "كارب ماكس - تفاح أحمر",       "name_en": "Carb-Max Red Apple",         "price": 600,  "net_wt": "1.5 kg", "servings": 50, "model": "models/carbmax-apple.glb"},
+    {"id": "shaker",                "name_ar": "شيكر سيفن",                   "name_en": "SIVEN Shaker",               "price": 250}
+  ],
+  "bundles": [
+    {"id": "starter",  "name_ar": "باندل البداية",  "items": ["pre-alpha (any flavor)", "creatine", "shaker"], "sum": 2600, "price": 2210},
+    {"id": "full",     "name_ar": "الباندل الكامل", "items": ["pre-alpha (any flavor)", "creatine", "carb-max (any flavor)"], "gift": "shaker", "sum": 2950, "price": 2505},
+    {"id": "pump",     "name_ar": "باندل البامب",   "items": ["pre-alpha (any flavor)", "citrulline (any flavor)"], "sum": 2050, "price": 1745, "status": "suggestion"},
+    {"id": "recovery", "name_ar": "باندل الحجم",    "items": ["creatine", "carb-max (any flavor)"], "sum": 1500, "price": 1275, "status": "suggestion"}
+  ]
+}
